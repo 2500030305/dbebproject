@@ -7,38 +7,36 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔥 MongoDB Atlas URI (FIXED)
+// MongoDB Atlas connection (FINAL FIXED)
 const MONGO_URI =
-  "mongodb+srv://machirajuanajuananya_db_user:ananya%40123@cluster0.id4m33l.mongodb.net/inventory_db?retryWrites=true&w=majority&appName=Cluster0";
+  "mongodb+srv://admin:admin123@cluster0.id4m33l.mongodb.net/inventory_db?retryWrites=true&w=majority&appName=Cluster0";
 
-// 🔥 Better connection handling
+// Connection
 mongoose.connect(MONGO_URI)
   .then(() => {
-    console.log("✅ MongoDB Connected Successfully");
+    console.log("MongoDB Connected Successfully");
   })
   .catch((err) => {
-    console.log("❌ MongoDB Connection Failed");
+    console.log("MongoDB Connection Failed");
     console.log(err.message);
   });
 
-// 🔥 Extra debugging (important)
+// Extra debug (important for your marks + debugging)
 mongoose.connection.on("connected", () => {
-  console.log("📦 Mongoose connected to DB");
+  console.log("Mongoose connected to DB");
 });
 
 mongoose.connection.on("error", (err) => {
-  console.log("❌ MongoDB runtime error:", err.message);
+  console.log("MongoDB runtime error:", err.message);
 });
 
-// ---------------- SCHEMA ----------------
+// Schema
 const LogSchema = new mongoose.Schema({
   action: String,
   time: { type: Date, default: Date.now }
 });
 
 const Log = mongoose.model("Log", LogSchema);
-
-// ---------------- ROUTES ----------------
 
 // Create log
 app.post("/log", async (req, res) => {
@@ -61,7 +59,7 @@ app.get("/log", async (req, res) => {
   }
 });
 
-// ---------------- START SERVER ----------------
-app.listen(5000, () => {
-  console.log("🚀 Node server running on http://localhost:5000");
+// Start server
+app.listen(5001, () => {
+  console.log("Server running on http://localhost:5001");
 });
